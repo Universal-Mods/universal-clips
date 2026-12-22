@@ -3,45 +3,46 @@ package com.universalmods.universal_clips;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.universalmods.universal_clips.registry.ModBlockEntities;
+import com.universalmods.universal_clips.registry.ModBlocks;
+import com.universalmods.universal_clips.registry.ModCreativeTabs;
+import com.universalmods.universal_clips.registry.ModItems;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
-import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 
 @Mod(UniversalClips.MODID)
 public class UniversalClips {
     public static final String MODID = "universal_clips";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
-    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
-    public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
-
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> UNIVERSAL_CLIPS_TAB =
-            CREATIVE_MODE_TABS.register("main", () -> CreativeModeTab.builder()
-                    .title(Component.translatable("itemGroup.universal_clips"))
-                    .withTabsBefore(CreativeModeTabs.REDSTONE_BLOCKS)
-                    .icon(() -> Items.IRON_INGOT.getDefaultInstance())
-                    .displayItems((parameters, output) -> {
-                        // Phase 1 items and blocks will be added here
-                    })
-                    .build());
-
     public UniversalClips(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerCapabilities);
 
-        BLOCKS.register(modEventBus);
-        ITEMS.register(modEventBus);
-        CREATIVE_MODE_TABS.register(modEventBus);
+        ModBlocks.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModCreativeTabs.register(modEventBus);
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.AUTO_CLIPPER.get(),
+                (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.CLIP_MARKET.get(),
+                (be, side) -> be.getItemHandler());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.CLIP_MARKET.get(),
+                (be, side) -> be.getEnergyStorage());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "universal_clips:wire_spool"
+    }
+  ],
+  "result": {
+    "id": "universal_clips:paperclip",
+    "count": 8
+  }
+}

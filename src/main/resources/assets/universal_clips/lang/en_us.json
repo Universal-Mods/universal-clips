@@ -1,3 +1,12 @@
 {
-  "itemGroup.universal_clips": "Universal Clips"
+  "itemGroup.universal_clips": "Universal Clips",
+  "item.universal_clips.paperclip": "Paperclip",
+  "item.universal_clips.wire_spool": "Wire Spool",
+  "block.universal_clips.clip_press": "Clip Press",
+  "block.universal_clips.auto_clipper": "AutoClipper",
+  "block.universal_clips.clip_market": "Clip Market",
+  "message.universal_clips.clip_press.pressed": "Pressed %s paperclips",
+  "message.universal_clips.auto_clipper.status": "AutoClipper | Wire: %s | Clips: %s",
+  "message.universal_clips.clip_market.status": "Market | Clips: %s | %s (%s%%) | %s/%s FE | Sold: %s",
+  "message.universal_clips.clip_market.price_changed": "Price: %s | Demand: %s%% | %s FE/clip"
 }
