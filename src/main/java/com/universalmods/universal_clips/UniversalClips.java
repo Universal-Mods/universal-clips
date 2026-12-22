@@ -7,6 +7,7 @@ import com.universalmods.universal_clips.registry.ModBlockEntities;
 import com.universalmods.universal_clips.registry.ModBlocks;
 import com.universalmods.universal_clips.registry.ModCreativeTabs;
 import com.universalmods.universal_clips.registry.ModItems;
+import com.universalmods.universal_clips.registry.ModMenuTypes;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -27,6 +28,7 @@ public class UniversalClips {
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
     }
 

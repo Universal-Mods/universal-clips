@@ -1,12 +1,19 @@
 package com.universalmods.universal_clips.block.entity;
 
+import com.universalmods.universal_clips.menu.AutoClipperMenu;
 import com.universalmods.universal_clips.registry.ModBlockEntities;
 import com.universalmods.universal_clips.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -14,13 +21,36 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class AutoClipperBlockEntity extends BlockEntity {
+public class AutoClipperBlockEntity extends BlockEntity implements MenuProvider {
     public static final int INPUT_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
     public static final int TICKS_PER_SPOOL = 40;
     public static final int CLIPS_PER_SPOOL = 16;
 
     private int progress = 0;
+
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> progress;
+                case 1 -> TICKS_PER_SPOOL;
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            if (index == 0) {
+                progress = value;
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 2;
+        }
+    };
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(2) {
         @Override
@@ -74,6 +104,16 @@ public class AutoClipperBlockEntity extends BlockEntity {
 
     public AutoClipperBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.AUTO_CLIPPER.get(), pos, blockState);
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.universal_clips.auto_clipper");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new AutoClipperMenu(containerId, playerInventory, this, data);
     }
 
     public ItemStackHandler getItemHandler() {

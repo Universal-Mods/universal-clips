@@ -1,5 +1,6 @@
 package com.universalmods.universal_clips.block.entity;
 
+import com.universalmods.universal_clips.menu.ClipMarketMenu;
 import com.universalmods.universal_clips.registry.ModBlockEntities;
 import com.universalmods.universal_clips.registry.ModItems;
 
@@ -7,7 +8,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -17,7 +24,7 @@ import net.neoforged.neoforge.energy.EnergyStorage;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-public class ClipMarketBlockEntity extends BlockEntity {
+public class ClipMarketBlockEntity extends BlockEntity implements MenuProvider {
     public static final int INPUT_SLOT = 0;
     public static final int MAX_ENERGY = 100_000;
     public static final int MAX_EXTRACT = 2_000;
@@ -42,8 +49,48 @@ public class ClipMarketBlockEntity extends BlockEntity {
 
     private final GeneratorEnergyStorage energyStorage = new GeneratorEnergyStorage(MAX_ENERGY, MAX_EXTRACT);
 
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            return switch (index) {
+                case 0 -> energyStorage.getEnergyStored();
+                case 1 -> energyStorage.getMaxEnergyStored();
+                case 2 -> priceCents;
+                case 3 -> getDemandPercent();
+                case 4 -> (int) Math.min(totalClipsSold, Integer.MAX_VALUE);
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int index, int value) {
+            switch (index) {
+                case 0 -> energyStorage.setEnergy(value);
+                case 2 -> priceCents = Math.max(10, value);
+                case 4 -> totalClipsSold = Math.max(0, value);
+                default -> {
+                }
+            }
+        }
+
+        @Override
+        public int getCount() {
+            return 5;
+        }
+    };
+
     public ClipMarketBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.CLIP_MARKET.get(), pos, blockState);
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.universal_clips.clip_market");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
+        return new ClipMarketMenu(containerId, playerInventory, this, data);
     }
 
     public ItemStackHandler getItemHandler() {
@@ -89,6 +136,33 @@ public class ClipMarketBlockEntity extends BlockEntity {
         priceCents = PRICE_STEPS[nextIndex];
         setChanged();
         return priceCents;
+    }
+
+    public int decreasePrice() {
+        int idx = getPriceStepIndex();
+        if (idx > 0) {
+            priceCents = PRICE_STEPS[idx - 1];
+            setChanged();
+        }
+        return priceCents;
+    }
+
+    public int increasePrice() {
+        int idx = getPriceStepIndex();
+        if (idx < PRICE_STEPS.length - 1) {
+            priceCents = PRICE_STEPS[idx + 1];
+            setChanged();
+        }
+        return priceCents;
+    }
+
+    private int getPriceStepIndex() {
+        for (int i = 0; i < PRICE_STEPS.length; i++) {
+            if (PRICE_STEPS[i] == priceCents) {
+                return i;
+            }
+        }
+        return 1;
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ClipMarketBlockEntity be) {

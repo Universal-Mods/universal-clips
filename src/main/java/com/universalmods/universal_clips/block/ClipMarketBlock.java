@@ -5,15 +5,11 @@ import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 import com.universalmods.universal_clips.block.entity.ClipMarketBlockEntity;
 import com.universalmods.universal_clips.registry.ModBlockEntities;
-import com.universalmods.universal_clips.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -57,37 +53,11 @@ public class ClipMarketBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!stack.is(ModItems.PAPERCLIP.get())) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        }
-
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ClipMarketBlockEntity be) {
-            ItemStack remainder = be.getItemHandler().insertItem(ClipMarketBlockEntity.INPUT_SLOT, stack.copy(), false);
-            if (remainder.getCount() != stack.getCount()) {
-                if (!player.getAbilities().instabuild) {
-                    player.setItemInHand(hand, remainder);
-                }
-            }
-            sendStatus(player, be);
-        }
-
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
                                                Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof ClipMarketBlockEntity be) {
-            if (player.isShiftKeyDown()) {
-                be.cyclePrice();
-                player.displayClientMessage(
-                        Component.translatable("message.universal_clips.clip_market.price_changed",
-                                be.getFormattedPrice(), be.getDemandPercent(), be.getFePerClip()), true);
-            } else {
-                sendStatus(player, be);
-            }
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof ClipMarketBlockEntity be) {
+            serverPlayer.openMenu(be, pos);
         }
 
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -99,17 +69,5 @@ public class ClipMarketBlock extends BaseEntityBlock {
             be.dropContents(level, pos);
         }
         super.onRemove(state, level, pos, newState, isMoving);
-    }
-
-    private static void sendStatus(Player player, ClipMarketBlockEntity be) {
-        player.displayClientMessage(
-                Component.translatable("message.universal_clips.clip_market.status",
-                        be.getClipCount(),
-                        be.getFormattedPrice(),
-                        be.getDemandPercent(),
-                        be.getEnergyStorage().getEnergyStored(),
-                        be.getEnergyStorage().getMaxEnergyStored(),
-                        be.getTotalClipsSold()),
-                true);
     }
 }

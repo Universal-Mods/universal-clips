@@ -6,7 +6,10 @@
   "block.universal_clips.auto_clipper": "AutoClipper",
   "block.universal_clips.clip_market": "Terminal de Vendas",
   "message.universal_clips.clip_press.pressed": "%s clipes prensados",
-  "message.universal_clips.auto_clipper.status": "AutoClipper | Arame: %s | Clipes: %s",
-  "message.universal_clips.clip_market.status": "Mercado | Clipes: %s | %s (%s%%) | %s/%s FE | Vendidos: %s",
-  "message.universal_clips.clip_market.price_changed": "Preço: %s | Demanda: %s%% | %s FE/clipe"
+  "gui.universal_clips.demand": "Demanda: %s%%",
+  "gui.universal_clips.fe_per_clip": "%s FE/clipe",
+  "gui.universal_clips.sold": "Vendidos: %s",
+  "gui.universal_clips.energy": "%s / %s FE",
+  "jei.universal_clips.clip_production": "Produção de Clipes",
+  "jei.universal_clips.clip_market": "Terminal de Vendas"
 }
