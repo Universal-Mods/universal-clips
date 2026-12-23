@@ -3,6 +3,7 @@ package com.universalmods.universal_clips.registry;
 import com.universalmods.universal_clips.UniversalClips;
 import com.universalmods.universal_clips.block.entity.AutoClipperBlockEntity;
 import com.universalmods.universal_clips.block.entity.ClipMarketBlockEntity;
+import com.universalmods.universal_clips.block.entity.ClipSimulatorBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -21,6 +22,10 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClipMarketBlockEntity>> CLIP_MARKET =
             BLOCK_ENTITIES.register("clip_market", () ->
                     BlockEntityType.Builder.of(ClipMarketBlockEntity::new, ModBlocks.CLIP_MARKET.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClipSimulatorBlockEntity>> CLIP_SIMULATOR =
+            BLOCK_ENTITIES.register("clip_simulator", () ->
+                    BlockEntityType.Builder.of(ClipSimulatorBlockEntity::new, ModBlocks.CLIP_SIMULATOR.get()).build(null));
 
     private ModBlockEntities() {
     }

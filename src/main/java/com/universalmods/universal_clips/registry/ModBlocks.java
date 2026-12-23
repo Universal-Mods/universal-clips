@@ -4,6 +4,8 @@ import com.universalmods.universal_clips.UniversalClips;
 import com.universalmods.universal_clips.block.AutoClipperBlock;
 import com.universalmods.universal_clips.block.ClipMarketBlock;
 import com.universalmods.universal_clips.block.ClipPressBlock;
+import com.universalmods.universal_clips.block.ClipSimulatorBlock;
+import com.universalmods.universal_clips.block.ComputeModuleBlock;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -29,6 +31,19 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ClipMarketBlock> CLIP_MARKET =
             BLOCKS.registerBlock("clip_market", ClipMarketBlock::new, MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<ComputeModuleBlock> PROCESSOR_CORE =
+            BLOCKS.registerBlock("processor_core",
+                    props -> new ComputeModuleBlock(props, "message.universal_clips.processor_core.hint"),
+                    MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<ComputeModuleBlock> MEMORY_BANK =
+            BLOCKS.registerBlock("memory_bank",
+                    props -> new ComputeModuleBlock(props, "message.universal_clips.memory_bank.hint"),
+                    MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<ClipSimulatorBlock> CLIP_SIMULATOR =
+            BLOCKS.registerBlock("clip_simulator", ClipSimulatorBlock::new, MACHINE_PROPERTIES);
 
     private ModBlocks() {
     }

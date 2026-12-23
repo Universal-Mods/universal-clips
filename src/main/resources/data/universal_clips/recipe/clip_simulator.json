@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "MAM",
+    "DBD"
+  ],
+  "key": {
+    "P": {
+      "item": "universal_clips:processor_core"
+    },
+    "C": {
+      "item": "universal_clips:clip_market"
+    },
+    "M": {
+      "item": "universal_clips:memory_bank"
+    },
+    "A": {
+      "item": "universal_clips:auto_clipper"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "universal_clips:clip_simulator",
+    "count": 1
+  }
+}

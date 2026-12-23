@@ -2,6 +2,7 @@ package com.universalmods.universal_clips;
 
 import com.universalmods.universal_clips.client.screen.AutoClipperScreen;
 import com.universalmods.universal_clips.client.screen.ClipMarketScreen;
+import com.universalmods.universal_clips.client.screen.ClipSimulatorScreen;
 import com.universalmods.universal_clips.registry.ModMenuTypes;
 
 import net.neoforged.api.distmarker.Dist;
@@ -23,5 +24,6 @@ public class UniversalClipsClient {
     static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.AUTO_CLIPPER.get(), AutoClipperScreen::new);
         event.register(ModMenuTypes.CLIP_MARKET.get(), ClipMarketScreen::new);
+        event.register(ModMenuTypes.CLIP_SIMULATOR.get(), ClipSimulatorScreen::new);
     }
 }

@@ -5,11 +5,20 @@
   "block.universal_clips.clip_press": "Clip Press",
   "block.universal_clips.auto_clipper": "AutoClipper",
   "block.universal_clips.clip_market": "Clip Market",
+  "block.universal_clips.processor_core": "Processor Core",
+  "block.universal_clips.memory_bank": "Memory Bank",
+  "block.universal_clips.clip_simulator": "Clip Simulator",
   "message.universal_clips.clip_press.pressed": "Pressed %s paperclips",
+  "message.universal_clips.processor_core.hint": "Place in a 3x3x3 around a Clip Simulator (+10 Ops/s, +1 cycle/s)",
+  "message.universal_clips.memory_bank.hint": "Place in a 3x3x3 around a Clip Simulator (+1000 max Ops, +2000 FE/matter)",
   "gui.universal_clips.demand": "Demand: %s%%",
   "gui.universal_clips.fe_per_clip": "%s FE/clip",
   "gui.universal_clips.sold": "Sold: %s",
   "gui.universal_clips.energy": "%s / %s FE",
+  "gui.universal_clips.processors": "CPU: %s (+%s Ops/s)",
+  "gui.universal_clips.memory": "MEM: %s (%s FE/item)",
+  "gui.universal_clips.ops": "Ops: %s / %s",
   "jei.universal_clips.clip_production": "Clip Production",
-  "jei.universal_clips.clip_market": "Clip Market"
+  "jei.universal_clips.clip_market": "Clip Market",
+  "jei.universal_clips.clip_simulator": "Clip Simulator"
 }

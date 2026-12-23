@@ -26,6 +26,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CLIP_MARKET_ITEM =
             ITEMS.registerSimpleBlockItem("clip_market", ModBlocks.CLIP_MARKET);
 
+    public static final DeferredItem<BlockItem> PROCESSOR_CORE_ITEM =
+            ITEMS.registerSimpleBlockItem("processor_core", ModBlocks.PROCESSOR_CORE);
+
+    public static final DeferredItem<BlockItem> MEMORY_BANK_ITEM =
+            ITEMS.registerSimpleBlockItem("memory_bank", ModBlocks.MEMORY_BANK);
+
+    public static final DeferredItem<BlockItem> CLIP_SIMULATOR_ITEM =
+            ITEMS.registerSimpleBlockItem("clip_simulator", ModBlocks.CLIP_SIMULATOR);
+
     private ModItems() {
     }
 

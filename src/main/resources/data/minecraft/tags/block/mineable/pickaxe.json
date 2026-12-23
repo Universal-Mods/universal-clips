@@ -3,6 +3,9 @@
   "values": [
     "universal_clips:clip_press",
     "universal_clips:auto_clipper",
-    "universal_clips:clip_market"
+    "universal_clips:clip_market",
+    "universal_clips:processor_core",
+    "universal_clips:memory_bank",
+    "universal_clips:clip_simulator"
   ]
 }

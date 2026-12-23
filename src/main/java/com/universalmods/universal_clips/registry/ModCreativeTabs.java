@@ -25,6 +25,9 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CLIP_PRESS_ITEM.get());
                         output.accept(ModItems.AUTO_CLIPPER_ITEM.get());
                         output.accept(ModItems.CLIP_MARKET_ITEM.get());
+                        output.accept(ModItems.PROCESSOR_CORE_ITEM.get());
+                        output.accept(ModItems.MEMORY_BANK_ITEM.get());
+                        output.accept(ModItems.CLIP_SIMULATOR_ITEM.get());
                     })
                     .build());
 
