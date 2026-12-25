@@ -8,6 +8,7 @@ import com.universalmods.universal_clips.block.entity.ClipSimulatorBlockEntity;
 import com.universalmods.universal_clips.client.screen.AutoClipperScreen;
 import com.universalmods.universal_clips.client.screen.ClipMarketScreen;
 import com.universalmods.universal_clips.client.screen.ClipSimulatorScreen;
+import com.universalmods.universal_clips.client.screen.ProbeLauncherScreen;
 import com.universalmods.universal_clips.registry.ModBlocks;
 import com.universalmods.universal_clips.registry.ModItems;
 
@@ -36,7 +37,8 @@ public class UniversalClipsJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(
                 new ClipProductionCategory(registration.getJeiHelpers().getGuiHelper()),
                 new ClipMarketCategory(registration.getJeiHelpers().getGuiHelper()),
-                new ClipSimulatorCategory(registration.getJeiHelpers().getGuiHelper()));
+                new ClipSimulatorCategory(registration.getJeiHelpers().getGuiHelper()),
+                new ProbeLauncherCategory(registration.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
@@ -65,6 +67,12 @@ public class UniversalClipsJeiPlugin implements IModPlugin {
                                 new ItemStack(ModItems.PAPERCLIP.get())),
                         ClipSimulatorBlockEntity.OPS_COST_PER_MATTER,
                         ClipSimulatorBlockEntity.BASE_FE_PER_MATTER)));
+
+        registration.addRecipes(
+                ProbeLauncherCategory.RECIPE_TYPE,
+                List.of(new ProbeLauncherRecipe(
+                        new ItemStack(ModItems.VON_NEUMANN_PROBE.get()),
+                        new ItemStack(ModItems.PAPERCLIP.get(), 64))));
     }
 
     @Override
@@ -75,6 +83,7 @@ public class UniversalClipsJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.CLIP_SIMULATOR.get()), ClipSimulatorCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.PROCESSOR_CORE.get()), ClipSimulatorCategory.RECIPE_TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.MEMORY_BANK.get()), ClipSimulatorCategory.RECIPE_TYPE);
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PROBE_LAUNCHER.get()), ProbeLauncherCategory.RECIPE_TYPE);
     }
 
     @Override
@@ -82,5 +91,6 @@ public class UniversalClipsJeiPlugin implements IModPlugin {
         registration.addRecipeClickArea(AutoClipperScreen.class, 78, 34, 32, 18, ClipProductionCategory.RECIPE_TYPE);
         registration.addRecipeClickArea(ClipMarketScreen.class, 54, 18, 78, 30, ClipMarketCategory.RECIPE_TYPE);
         registration.addRecipeClickArea(ClipSimulatorScreen.class, 54, 18, 78, 24, ClipSimulatorCategory.RECIPE_TYPE);
+        registration.addRecipeClickArea(ProbeLauncherScreen.class, 48, 18, 68, 30, ProbeLauncherCategory.RECIPE_TYPE);
     }
 }

@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VSV",
+    "PCP",
+    "BEB"
+  ],
+  "key": {
+    "V": {
+      "item": "universal_clips:von_neumann_probe"
+    },
+    "S": {
+      "item": "universal_clips:clip_simulator"
+    },
+    "P": {
+      "item": "universal_clips:processor_core"
+    },
+    "C": {
+      "item": "universal_clips:memory_bank"
+    },
+    "B": {
+      "item": "universal_clips:energy_battery"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    }
+  },
+  "result": {
+    "id": "universal_clips:probe_launcher",
+    "count": 1
+  }
+}

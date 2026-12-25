@@ -28,6 +28,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.PROCESSOR_CORE_ITEM.get());
                         output.accept(ModItems.MEMORY_BANK_ITEM.get());
                         output.accept(ModItems.CLIP_SIMULATOR_ITEM.get());
+                        output.accept(ModItems.SOLAR_FARM_ITEM.get());
+                        output.accept(ModItems.ENERGY_BATTERY_ITEM.get());
+                        output.accept(ModItems.VON_NEUMANN_PROBE.get());
+                        output.accept(ModItems.PROBE_LAUNCHER_ITEM.get());
                     })
                     .build());
 

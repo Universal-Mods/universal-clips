@@ -17,6 +17,9 @@ public final class ModItems {
     public static final DeferredItem<Item> WIRE_SPOOL =
             ITEMS.registerSimpleItem("wire_spool", new Item.Properties());
 
+    public static final DeferredItem<Item> VON_NEUMANN_PROBE =
+            ITEMS.registerSimpleItem("von_neumann_probe", new Item.Properties());
+
     public static final DeferredItem<BlockItem> CLIP_PRESS_ITEM =
             ITEMS.registerSimpleBlockItem("clip_press", ModBlocks.CLIP_PRESS);
 
@@ -34,6 +37,15 @@ public final class ModItems {
 
     public static final DeferredItem<BlockItem> CLIP_SIMULATOR_ITEM =
             ITEMS.registerSimpleBlockItem("clip_simulator", ModBlocks.CLIP_SIMULATOR);
+
+    public static final DeferredItem<BlockItem> SOLAR_FARM_ITEM =
+            ITEMS.registerSimpleBlockItem("solar_farm", ModBlocks.SOLAR_FARM);
+
+    public static final DeferredItem<BlockItem> ENERGY_BATTERY_ITEM =
+            ITEMS.registerSimpleBlockItem("energy_battery", ModBlocks.ENERGY_BATTERY);
+
+    public static final DeferredItem<BlockItem> PROBE_LAUNCHER_ITEM =
+            ITEMS.registerSimpleBlockItem("probe_launcher", ModBlocks.PROBE_LAUNCHER);
 
     private ModItems() {
     }

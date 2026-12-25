@@ -6,6 +6,9 @@
     "universal_clips:clip_market",
     "universal_clips:processor_core",
     "universal_clips:memory_bank",
-    "universal_clips:clip_simulator"
+    "universal_clips:clip_simulator",
+    "universal_clips:solar_farm",
+    "universal_clips:energy_battery",
+    "universal_clips:probe_launcher"
   ]
 }

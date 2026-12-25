@@ -53,6 +53,22 @@ public class UniversalClips {
                 Capabilities.EnergyStorage.BLOCK,
                 ModBlockEntities.CLIP_SIMULATOR.get(),
                 (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.SOLAR_FARM.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.ENERGY_BATTERY.get(),
+                (be, side) -> be.getEnergyStorage());
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.PROBE_LAUNCHER.get(),
+                (be, side) -> be.getAutomationHandler());
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.PROBE_LAUNCHER.get(),
+                (be, side) -> be.getEnergyStorage());
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {

@@ -4,6 +4,9 @@ import com.universalmods.universal_clips.UniversalClips;
 import com.universalmods.universal_clips.block.entity.AutoClipperBlockEntity;
 import com.universalmods.universal_clips.block.entity.ClipMarketBlockEntity;
 import com.universalmods.universal_clips.block.entity.ClipSimulatorBlockEntity;
+import com.universalmods.universal_clips.block.entity.EnergyBatteryBlockEntity;
+import com.universalmods.universal_clips.block.entity.ProbeLauncherBlockEntity;
+import com.universalmods.universal_clips.block.entity.SolarFarmBlockEntity;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -26,6 +29,18 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClipSimulatorBlockEntity>> CLIP_SIMULATOR =
             BLOCK_ENTITIES.register("clip_simulator", () ->
                     BlockEntityType.Builder.of(ClipSimulatorBlockEntity::new, ModBlocks.CLIP_SIMULATOR.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarFarmBlockEntity>> SOLAR_FARM =
+            BLOCK_ENTITIES.register("solar_farm", () ->
+                    BlockEntityType.Builder.of(SolarFarmBlockEntity::new, ModBlocks.SOLAR_FARM.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyBatteryBlockEntity>> ENERGY_BATTERY =
+            BLOCK_ENTITIES.register("energy_battery", () ->
+                    BlockEntityType.Builder.of(EnergyBatteryBlockEntity::new, ModBlocks.ENERGY_BATTERY.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ProbeLauncherBlockEntity>> PROBE_LAUNCHER =
+            BLOCK_ENTITIES.register("probe_launcher", () ->
+                    BlockEntityType.Builder.of(ProbeLauncherBlockEntity::new, ModBlocks.PROBE_LAUNCHER.get()).build(null));
 
     private ModBlockEntities() {
     }

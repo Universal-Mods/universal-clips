@@ -6,6 +6,9 @@ import com.universalmods.universal_clips.block.ClipMarketBlock;
 import com.universalmods.universal_clips.block.ClipPressBlock;
 import com.universalmods.universal_clips.block.ClipSimulatorBlock;
 import com.universalmods.universal_clips.block.ComputeModuleBlock;
+import com.universalmods.universal_clips.block.EnergyBatteryBlock;
+import com.universalmods.universal_clips.block.ProbeLauncherBlock;
+import com.universalmods.universal_clips.block.SolarFarmBlock;
 
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -44,6 +47,15 @@ public final class ModBlocks {
 
     public static final DeferredBlock<ClipSimulatorBlock> CLIP_SIMULATOR =
             BLOCKS.registerBlock("clip_simulator", ClipSimulatorBlock::new, MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<SolarFarmBlock> SOLAR_FARM =
+            BLOCKS.registerBlock("solar_farm", SolarFarmBlock::new, MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<EnergyBatteryBlock> ENERGY_BATTERY =
+            BLOCKS.registerBlock("energy_battery", EnergyBatteryBlock::new, MACHINE_PROPERTIES);
+
+    public static final DeferredBlock<ProbeLauncherBlock> PROBE_LAUNCHER =
+            BLOCKS.registerBlock("probe_launcher", ProbeLauncherBlock::new, MACHINE_PROPERTIES);
 
     private ModBlocks() {
     }

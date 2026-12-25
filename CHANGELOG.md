@@ -18,3 +18,7 @@ Todas as mudanças relevantes deste mod serão documentadas aqui.
   - Blocos `processor_core` (+10 Ops/s e +1 ciclo/s no cluster 3x3x3), `memory_bank` (+1000 Ops máx. e +2000 FE/matéria) e `clip_simulator` (consome qualquer item como matéria + Ops para gerar **FE** em escala, buffer de `1.000.000 FE`).
   - Menu/tela `ClipSimulatorScreen` com barra de **Ops**, barra de **FE** e tooltips sem sobreposição.
   - Categoria JEI `clip_simulator`, receitas, loot tables, tag `mineable/pickaxe`, texturas 16x16 e traduções (`en_us` / `pt_br`).
+- **Fase 3 — Escala Universal:**
+  - Item `von_neumann_probe` e blocos `solar_farm` (250 FE/t diurno), `energy_battery` (`10.000.000 FE`, sem loop entre baterias) e `probe_launcher` (sondas autorreplicantes explorando o universo e colhendo **FE** e clipes).
+  - Menu/tela `ProbeLauncherScreen` com barra de **Universo**, barra de **FE** e tooltips sem sobreposição.
+  - Categoria JEI `probe_launcher`, receitas, loot tables, tag `mineable/pickaxe`, texturas 16x16, traduções e `docs/ITEMS.md` atualizado.

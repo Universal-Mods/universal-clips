@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPD",
+    "CEM",
+    "DPD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "universal_clips:paperclip"
+    },
+    "C": {
+      "item": "universal_clips:processor_core"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "M": {
+      "item": "universal_clips:memory_bank"
+    }
+  },
+  "result": {
+    "id": "universal_clips:von_neumann_probe",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "universal_clips:block/probe_launcher"
+    }
+  }
+}
